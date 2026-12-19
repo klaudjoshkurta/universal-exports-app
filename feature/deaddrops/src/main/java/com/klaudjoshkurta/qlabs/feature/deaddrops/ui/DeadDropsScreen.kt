@@ -12,12 +12,14 @@ import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.rounded.AddLocation
 import androidx.compose.material.icons.rounded.Lock
 import androidx.compose.material.icons.rounded.MyLocation
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -199,6 +201,26 @@ private fun distanceLabel(meters: Float): String = when {
 /** Drops listed as objectives, nearest first. */
 @Composable
 private fun DropList(drops: List<DeadDropItemState>, onSelect: (DeadDropItemState) -> Unit) {
+    val sorted = drops.sortedBy { it.distanceMeters }
+    val listState = rememberLazyListState()
+
+    // A keyed list holds its place when a row moves above it, which would hide a new or nearer drop.
+    val nearestId = sorted.firstOrNull()?.deadDrop?.id
+    val newestId = drops.maxOfOrNull { it.deadDrop.id }
+    var nearestSeenId by rememberSaveable { mutableStateOf<Long?>(null) }
+    var newestSeenId by rememberSaveable { mutableStateOf<Long?>(null) }
+    LaunchedEffect(nearestId, newestId) {
+        if (nearestId == null || newestId == null) return@LaunchedEffect
+        val seen = newestSeenId
+        if (seen != null && newestId > seen) {
+            listState.requestScrollToItem(sorted.indexOfFirst { it.deadDrop.id == newestId })
+        } else if (nearestId != nearestSeenId) {
+            listState.requestScrollToItem(0)
+        }
+        nearestSeenId = nearestId
+        newestSeenId = maxOf(newestId, seen ?: newestId)
+    }
+
     Column(Modifier.fillMaxWidth()) {
         DataStrip(left = "Drops", right = "${drops.count { it.isUnlocked }} of ${drops.size} in range")
         if (drops.isEmpty()) {
@@ -209,8 +231,8 @@ private fun DropList(drops: List<DeadDropItemState>, onSelect: (DeadDropItemStat
                 modifier = Modifier.padding(start = 20.dp, end = 20.dp, top = 16.dp)
             )
         }
-        LazyColumn(Modifier.heightIn(max = 190.dp)) {
-            items(drops.sortedBy { it.distanceMeters }, key = { it.deadDrop.id }) { drop ->
+        LazyColumn(Modifier.heightIn(max = 190.dp), state = listState) {
+            items(sorted, key = { it.deadDrop.id }) { drop ->
                 Row(
                     modifier = Modifier
                         .fillMaxWidth()

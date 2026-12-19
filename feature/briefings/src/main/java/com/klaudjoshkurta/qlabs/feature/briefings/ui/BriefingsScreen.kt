@@ -67,6 +67,18 @@ fun BriefingsScreen(
     }
     BackHandler(enabled = currentDestination != BriefingsDestination.List, onBack = goBack)
 
+    // A keyed list holds its place when a row is added above it, which would hide a new message.
+    val newestId = briefings.maxOfOrNull { it.id }
+    var newestSeenId by rememberSaveable { mutableStateOf<Long?>(null) }
+    LaunchedEffect(newestId) {
+        val newest = newestId ?: return@LaunchedEffect
+        val seen = newestSeenId
+        if (seen == null || newest > seen) {
+            if (seen != null) listStates.getValue(BriefingsTab.Messages).requestScrollToItem(0)
+            newestSeenId = newest
+        }
+    }
+
     when (val dest = currentDestination) {
         is BriefingsDestination.List -> {
             BriefingsListContent(
