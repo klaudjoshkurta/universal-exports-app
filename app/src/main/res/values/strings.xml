@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Calculator</string>
+    <string name="q_voice_bring_back">Do try to bring it back in one piece, 007.</string>
+    <string name="q_voice_focus">Q: Focus, 007.</string>
+    <string name="q_voice_surveillance_drone">Q: That\'s a surveillance drone, not a paperweight.</string>
+    <string name="q_voice_error_generic">Q: Disastrous execution. Try again, 007.</string>
+    <string name="q_voice_empty_state">Q: Absolutely nothing here. Much like your field report.</string>
+    <string name="q_voice_confirmation">Q: Recorded. Try not to blow it up.</string>
+    <string name="q_voice_burn_notice">Q: Burn notice initiated. Erase all traces, 007.</string>
+    <string name="q_voice_unauthorized">Q: Unauthorized access detected. Activating countermeasures.</string>
+</resources>

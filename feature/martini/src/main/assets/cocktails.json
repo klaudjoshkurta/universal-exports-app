@@ -1,0 +1,73 @@
+[
+  {
+    "name": "Vesper Martini",
+    "ingredients": [
+      "3 measures of Gordon's gin",
+      "1 measure of vodka",
+      "0.5 measure of Kina Lillet (or Lillet Blanc)",
+      "A large thin slice of lemon peel"
+    ],
+    "preparation": "Shake it very well until it's ice-cold, then add a large thin slice of lemon peel. Shaken, not stirred.",
+    "garnish": "Lemon peel curl",
+    "description": "As ordered by James Bond in Casino Royale. The ultimate MI6 classic."
+  },
+  {
+    "name": "Bond's Bourbon & Branch",
+    "ingredients": [
+      "2 oz Kentucky Bourbon",
+      "Branch water (pure spring water)",
+      "Ice cubes"
+    ],
+    "preparation": "Pour bourbon over ice in a heavy tumbler. Top with branch water. Stir gently, or shake lightly for maximum chill. Shaken, not stirred.",
+    "garnish": "Maraschino cherry or twist of orange",
+    "description": "A favorite field drink when operating undercover in the American South."
+  },
+  {
+    "name": "Q's Tonic",
+    "ingredients": [
+      "2 oz London Dry Gin",
+      "4 oz Premium Tonic Water",
+      "1 dash Angostura bitters",
+      "Lime wedge"
+    ],
+    "preparation": "Combine gin and tonic over cracked ice in a highball glass. Add a dash of bitters for Q's secret calibration. Shaken, not stirred.",
+    "garnish": "Lime wheel and cucumber ribbon",
+    "description": "Formulated by Major Boothroyd (Q Branch) for tactical hydration during long lab sessions."
+  },
+  {
+    "name": "Casino Royale",
+    "ingredients": [
+      "2 oz Sloe Gin",
+      "1 oz Apricot Brandy",
+      "0.75 oz Fresh Lemon Juice",
+      "Champagne topper"
+    ],
+    "preparation": "Shake sloe gin, apricot brandy, and lemon juice with ice. Strain into a chilled coupe glass and top with champagne. Shaken, not stirred.",
+    "garnish": "Brandied cherry",
+    "description": "High-stakes refreshment suited for high roller tables in Montenegro."
+  },
+  {
+    "name": "Double-O-Seven Elixir",
+    "ingredients": [
+      "1.5 oz Vodka",
+      "0.75 oz Blue Curaçao",
+      "0.5 oz Lime Juice",
+      "Ginger beer"
+    ],
+    "preparation": "Shake vodka, blue curaçao, and lime juice vigorously with ice. Strain into a copper mug filled with crushed ice and top with ginger beer. Shaken, not stirred.",
+    "garnish": "Mint sprig and edible gold dust",
+    "description": "A striking electric-blue concoction guaranteed to disarm any adversary."
+  },
+  {
+    "name": "Spectre'd Peach",
+    "ingredients": [
+      "2 oz Aged Rum",
+      "1 oz Peach Schnapps",
+      "0.5 oz Fresh Lime Juice",
+      "Splash of Cranberry"
+    ],
+    "preparation": "Shake rum, peach schnapps, lime juice, and cranberry juice with ice until frosty. Strain into a frosted glass. Shaken, not stirred.",
+    "garnish": "Dehydrated peach wheel",
+    "description": "A deceptive sweet threat, rumored to be favored by syndicate operatives."
+  }
+]
